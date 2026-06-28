@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Safia ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ff6b9a,#ff8fb1,#ffd1dc);
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:white;
+    text-align:center;
+}
+
+.container{
+    position:relative;
+    z-index:5;
+    padding:20px;
+}
+
+h1{
+    font-size:55px;
+    margin-bottom:20px;
+    text-shadow:2px 2px 10px rgba(0,0,0,.2);
+}
+
+#start h2{
+    font-size:38px;
+    margin-bottom:20px;
+}
+
+button{
+    padding:16px 40px;
+    border:none;
+    border-radius:40px;
+    background:white;
+    color:#ff4f81;
+    font-size:22px;
+    cursor:pointer;
+    transition:.3s;
+    font-weight:bold;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+#letter{
+    display:none;
+    max-width:800px;
+    margin:auto;
+}
+
+#text{
+    font-size:25px;
+    line-height:1.7;
+    min-height:280px;
+    white-space:pre-wrap;
+}
+
+.signature{
+    margin-top:30px;
+    font-size:30px;
+    font-weight:bold;
+}
+
+.heart{
+    position:absolute;
+    color:white;
+    animation:float linear forwards;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+.bigHeart{
+    font-size:70px;
+    animation:beat 1s infinite;
+    margin-bottom:20px;
+}
+
+@keyframes beat{
+    0%{transform:scale(1);}
+    25%{transform:scale(1.2);}
+    50%{transform:scale(1);}
+    75%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="start">
+<h2>A Little Surprise For Someone Very Special ❤️</h2>
+<br>
+<button onclick="startLove()">Open Your Surprise</button>
+</div>
+
+<div id="letter">
+
+<div class="bigHeart">❤️</div>
+
+<h1>Dear Safia</h1>
+
+<p id="text"></p>
+
+<div class="signature">
+With all my love ❤️
+</div>
+
+</div>
+
+</div>
+
+<audio id="music" loop>
+<source src="our-song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const message = `Dear Safia ❤️,
+
+I made this little surprise because you deserve something that comes straight from my heart.
+
+Thank you for every smile you've given me, every laugh we've shared, and every moment we've spent together.
+
+You make my days brighter, my heart happier, and my life so much more beautiful.
+
+No matter what happens, I hope you always remember how special you are to me.
+
+I hope this little page makes you smile the same way you make me smile every single day.
+
+Thank you for being you.
+
+I love you, Safia. ❤️`;
+
+let i = 0;
+
+function startLove(){
+
+document.getElementById("start").style.display="none";
+document.getElementById("letter").style.display="block";
+
+document.getElementById("music").play();
+
+typeWriter();
+
+setInterval(createHeart,250);
+
+}
+
+function typeWriter(){
+
+if(i < message.length){
+document.getElementById("text").innerHTML += message.charAt(i);
+i++;
+setTimeout(typeWriter,35);
+}
+
+}
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(20+Math.random()*35)+"px";
+
+heart.style.animationDuration=(4+Math.random()*5)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},9000);
+
+}
+
+</script>
+
+</body>
+</html>
